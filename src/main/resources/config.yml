@@ -1,0 +1,37 @@
+# Rotations happen at 12 am and 12 pm in this time zone (CET = Europe/Paris, Europe/Berlin, ...)
+timezone: Europe/Paris
+
+shop:
+  npc-name: FemboyHass
+  npc-color: "#FFB6C1"   # light pink, also used for the "Rotation Shop" window title
+  npc-skin: mangkorn5kdlove
+  # The shop NPC only looks at players within this many blocks
+  look-range: 8
+
+# How long an NPC stops at each /sidepoint to look the way you were looking (seconds)
+side-point-pause-seconds: 2
+
+# ---------------------------------------------------------------------------
+# Dark Auction  (/rsnpc spawn darkauction, then players use the NPC, /da or /darkauction)
+# ---------------------------------------------------------------------------
+darkauction:
+  npc-name: Dark Auctioneer
+  npc-color: "#8B0000"
+  npc-skin: Notch
+  look-range: 8             # same player tracking as the shop NPC
+  command-radius: 5         # /da and /darkauction only work this close to the NPC
+  default-starting-price: 1000
+  bid-increment: 50         # a new bid must beat the current bid by at least this much
+  first-bid-increment: 1    # the first bid must be above the starting price by at least this much
+  coin-symbol: "\u26C3"
+  # Resource pack models (item_model component). Leave a model empty to use the plain vanilla look.
+  models:
+    closed-clock: "darkauction:closed_clock"
+    closed-scale: "darkauction:closed_scale"
+    scale: "darkauction:scale"                    # golden scale
+    scale-selected: "darkauction:scale_selected"  # pink/enchanted scale
+    closed-item-pattern: "darkauction:closed/%item%"   # gray version of every lot item, by item id
+    paper: ""
+    confirm: ""
+  materials:
+    scale: PHANTOM_MEMBRANE
